@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Hoof Accounting Solutions - Expert Financial Services</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .cta-button {
+            background: #ffd700;
+            color: #1a365d;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e6c200;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 4rem 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            color: #1a365d;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            color: #d69e2e;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(214, 158, 46, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1a365d;
+            padding: 1rem 2rem;
+            border: 2px solid #1a365d;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #1a365d;
+            color: white;
+        }
+
+        .hero-visual {
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 8rem;
+            color: #d69e2e;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a365d;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #d69e2e;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* What Makes Us Unique Section */
+        .unique {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: white;
+        }
+
+        .unique-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .unique-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #ffd700;
+        }
+
+        .unique-points {
+            list-style: none;
+        }
+
+        .unique-points li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .unique-points i {
+            color: #ffd700;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        /* Services Preview */
+        .services-preview {
+            padding: 4rem 0;
+            background: #f7fafc;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #d69e2e;
+            transition: transform 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateX(5px);
+        }
+
+        .service-item h4 {
+            color: #1a365d;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #d69e2e 0%, #b7791f 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a365d;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e0;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .unique-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-coins"></i>
+                Golden Hoof Accounting
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Where Every Step Creates <span class="highlight">Golden Opportunities</span></h1>
+                    <p>Real accounting expertise enhanced by next-generation efficiency. We combine decades of professional experience with intelligent systems that work while you sleep.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">Start Your Journey</a>
+                        <a href="#services" class="btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <i class="fas fa-horse hero-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="services">
+        <div class="container">
+            <h2 class="section-title">Why Choose Golden Hoof?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3>Experienced Professionals</h3>
+                    <p>Decades of combined experience across industries. We understand the real-world challenges that keep business owners up at night.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cogs feature-icon"></i>
+                    <h3>Smart Automation</h3>
+                    <p>Intelligent systems handle routine tasks while our team focuses on strategy and growth opportunities for your business.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Proactive Insights</h3>
+                    <p>Real-time monitoring and early warning systems help prevent problems before they impact your business.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-handshake feature-icon"></i>
+                    <h3>True Partnership</h3>
+                    <p>We're not just your accountants - we're your financial partners invested in your long-term success.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3>Reliable & Secure</h3>
+                    <p>Bank-level security with proven processes refined through years of serving businesses like yours.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rocket feature-icon"></i>
+                    <h3>Modern Efficiency</h3>
+                    <p>Technology that works at the speed of modern business, delivering faster results with fewer errors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Makes Us Unique -->
+    <section class="unique" id="about">
+        <div class="container">
+            <div class="unique-content">
+                <div class="unique-text">
+                    <h2>What Makes Us Different</h2>
+                    <ul class="unique-points">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Deep Industry Experience:</strong> We've guided businesses through economic downturns, complex restructurings, and critical growth phases across multiple industries.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Technology Partnership:</strong> Our sister company Tizbi brings 25 years of software development expertise, giving us capabilities other firms simply can't match.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Proactive Approach:</strong> We identify challenges and opportunities before they become critical, working year-round to optimize your financial position.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Measurable Results:</strong> 50% faster processing, improved accuracy, and real-time insights that enable better business decisions.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="unique-visual">
+                    <i class="fas fa-gem" style="font-size: 6rem; color: #ffd700; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="services-preview">
+        <div class="container">
+            <h2 class="section-title">Our Core Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h4>Full-Service Bookkeeping</h4>
+                    <p>Complete financial record management with QuickBooks Online integration</p>
+                </div>
+                <div class="service-item">
+                    <h4>Tax Planning & Preparation</h4>
+                    <p>Year-round optimization strategies and professional tax filing</p>
+                </div>
+                <div class="service-item">
+                    <h4>Financial Analysis & Reporting</h4>
+                    <p>Real-time insights and custom reports for better decision-making</p>
+                </div>
+                <div class="service-item">
+                    <h4>Payroll Management</h4>
+                    <p>Complete payroll processing with compliance and direct deposit</p>
+                </div>
+                <div class="service-item">
+                    <h4>Business Advisory</h4>
+                    <p>Strategic guidance for growth, cash flow, and operational efficiency</p>
+                </div>
+                <div class="service-item">
+                    <h4>System Integration</h4>
+                    <p>Custom solutions that connect your business tools and automate workflows</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Transform Your Financial Management?</h2>
+            <p>Schedule a free consultation and discover how Golden Hoof can create golden opportunities for your business.</p>
+            <div style="margin-top: 2rem;">
+                <a href="mailto:info@goldenhoofaccounting.com" class="btn-primary" style="background: white; color: #d69e2e; margin-right: 1rem;">
+                    <i class="fas fa-envelope"></i> info@goldenhoofaccounting.com
+                </a>
+                <a href="tel:+1234567890" class="btn-secondary" style="border-color: white; color: white;">
+                    <i class="fas fa-phone"></i> (123) 456-7890
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Golden Hoof Accounting</h3>
+                    <p>Professional accounting services enhanced by next-generation technology. Where every step creates golden opportunities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <p><a href="#">Bookkeeping</a></p>
+                    <p><a href="#">Tax Planning</a></p>
+                    <p><a href="#">Financial Analysis</a></p>
+                    <p><a href="#">Business Advisory</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><a href="mailto:info@goldenhoofaccounting.com">info@goldenhoofaccounting.com</a></p>
+                    <p><a href="tel:+1234567890">(123) 456-7890</a></p>
+                    <p>Raleigh, North Carolina</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #2c5282; padding-top: 2rem; margin-top: 2rem;">
+                <p>&copy; 2025 Golden Hoof Accounting Solutions. All rights reserved. | Powered by <a href="https://tizbi.com" style="color: #ffd700;">Tizbi Technology</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 54, 93, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1a365d 0%, #2c5282 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
